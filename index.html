@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/owl-logo.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f9f5" />
+    <title>EduAI</title>
+    <script>
+      // Apply saved theme and language before the app paints, so nothing flashes.
+      (function () {
+        var d = document.documentElement;
+        var theme = localStorage.getItem('eduai-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var lang = localStorage.getItem('eduai-lang') || ((navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en');
+        d.dataset.theme = theme; d.style.colorScheme = theme;
+        d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

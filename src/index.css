@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/*
+  EduAI visual identity, taken from the owl logo.
+  Owl ink   #12352B  graduation cap, text
+  Feather   #158A63  owl body, primary
+  Whisker   #4CC49A  soft fills, primary buttons
+  Mint      #E6F4EE  the logo circle, page paper
+  Beak      #F2B630  tassel, beak, book: streaks, XP, highlights
+
+  The older pages were written for a dark theme. The scales below are
+  re-mapped (light <-> dark) so those pages read correctly on mint paper
+  until each one is rebuilt with the brand tokens.
+*/
+/*
+  Hover uses Tailwind's default variant, which only applies on devices that
+  can hover (a mouse or trackpad), so touch screens never get stuck states.
+*/
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --font-display: "Baloo Bhaijaan 2", "Rubik", system-ui, sans-serif;
+
+  --color-ink: #12352b;
+  --color-feather: #158a63;
+  --color-feather-deep: #0f6e4f;
+  --color-whisker: #4cc49a;
+  --color-mint: #e6f4ee;
+  --color-mint-soft: #f2f9f5;
+  --color-paper: #ffffff;
+  --color-beak: #f2b630;
+  --color-beak-soft: #fdf1d2;
+  --color-line: #d3e8de;
+  --color-muted: #557a6c;
+  /* text that sits on the whisker green or beak yellow, in both themes */
+  --color-on-accent: #12352b;
+
+  /* "white" text in old pages becomes owl ink */
+  --color-white: #12352b;
+
+  --color-slate-50: #12352b;
+  --color-slate-100: #1b3e33;
+  --color-slate-200: #2a4c40;
+  --color-slate-300: #3e6153;
+  --color-slate-400: #557a6c;
+  --color-slate-500: #86aa9b;
+  --color-slate-600: #afcdbf;
+  --color-slate-700: #d3e8de;
+  --color-slate-750: #dcede5;
+  --color-slate-800: #e6f4ee;
+  --color-slate-900: #ffffff;
+  --color-slate-950: #f2f9f5;
+
+  --color-indigo-50: #072e23;
+  --color-indigo-100: #0b4434;
+  --color-indigo-200: #0c5641;
+  --color-indigo-300: #0f6b50;
+  --color-indigo-400: #13805f;
+  --color-indigo-500: #34ad7f;
+  --color-indigo-600: #4cc49a;
+  --color-indigo-700: #6fd0aa;
+  --color-indigo-800: #bfe7d5;
+  --color-indigo-900: #ddf3e8;
+  --color-indigo-950: #eef9f3;
+
+  --color-emerald-50: #06301f;
+  --color-emerald-100: #0a4a30;
+  --color-emerald-200: #0d5c3c;
+  --color-emerald-300: #0f6e4f;
+  --color-emerald-400: #158a63;
+  --color-emerald-500: #22a06b;
+  --color-emerald-600: #4cc49a;
+  --color-emerald-700: #7ed6b4;
+  --color-emerald-800: #c3ead8;
+  --color-emerald-900: #dff4ea;
+  --color-emerald-950: #effaf4;
+
+  --color-cyan-50: #063333;
+  --color-cyan-100: #0a4747;
+  --color-cyan-200: #0c5858;
+  --color-cyan-300: #0e6a6a;
+  --color-cyan-400: #137f7f;
+  --color-cyan-500: #1b9c9c;
+  --color-cyan-600: #4bb8b8;
+  --color-cyan-700: #7fcfcf;
+  --color-cyan-800: #c4ecec;
+  --color-cyan-900: #def4f4;
+  --color-cyan-950: #eff9f9;
+
+  --color-amber-50: #3d2a00;
+  --color-amber-100: #5a3e00;
+  --color-amber-200: #6e4c00;
+  --color-amber-300: #855a00;
+  --color-amber-400: #9a6800;
+  --color-amber-500: #f2b630;
+  --color-amber-600: #e0a21a;
+  --color-amber-700: #c98d0e;
+  --color-amber-800: #fbe3a8;
+  --color-amber-900: #fdf0cf;
+  --color-amber-950: #fff8e6;
+
+  --color-rose-50: #4c0519;
+  --color-rose-100: #6d0c26;
+  --color-rose-200: #881337;
+  --color-rose-300: #9f1239;
+  --color-rose-400: #be123c;
+  --color-rose-500: #e11d48;
+  --color-rose-600: #f4627d;
+  --color-rose-700: #f9a3b3;
+  --color-rose-800: #fbd0d9;
+  --color-rose-900: #fde6eb;
+  --color-rose-950: #fff2f4;
+
+  --color-purple-300: #5b3c8c;
+  --color-purple-400: #6d4aa8;
+  --color-purple-500: #8b6bc7;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+  Night mode: the owl at night. Forest-green surfaces taken from the cap,
+  mint text, the same beak yellow. Every token above is re-declared, so the
+  new screens and the older pages switch together.
+*/
+[data-theme="dark"] {
+  --color-ink: #e3f2ea;
+  --color-feather: #2fae80;
+  --color-feather-deep: #6fd0aa;
+  --color-whisker: #4cc49a;
+  --color-mint: #183a2f;
+  --color-mint-soft: #0a1d17;
+  --color-paper: #102820;
+  --color-beak-soft: #3a2f12;
+  --color-line: #21463a;
+  --color-muted: #8fb3a5;
+  --color-white: #e3f2ea;
+
+  --color-slate-50: #f2f9f5;
+  --color-slate-100: #e3f2ea;
+  --color-slate-200: #cfe3d9;
+  --color-slate-300: #b3cfc3;
+  --color-slate-400: #8fb3a5;
+  --color-slate-500: #6a8f81;
+  --color-slate-600: #46685b;
+  --color-slate-700: #21463a;
+  --color-slate-750: #1d3f34;
+  --color-slate-800: #183a2f;
+  --color-slate-900: #102820;
+  --color-slate-950: #0a1d17;
+
+  --color-indigo-50: #eefaf4;
+  --color-indigo-100: #d4f2e4;
+  --color-indigo-200: #aee6cd;
+  --color-indigo-300: #7fd6b2;
+  --color-indigo-400: #4cc49a;
+  --color-indigo-500: #1f9a6f;
+  --color-indigo-600: #178a62;
+  --color-indigo-700: #12704f;
+  --color-indigo-800: #12664a;
+  --color-indigo-900: #0f4f3a;
+  --color-indigo-950: #0b3528;
+
+  --color-emerald-50: #effaf4;
+  --color-emerald-100: #d6f3e5;
+  --color-emerald-200: #b0e7cf;
+  --color-emerald-300: #7fd6b2;
+  --color-emerald-400: #4cc49a;
+  --color-emerald-500: #2fae80;
+  --color-emerald-600: #1f9a6f;
+  --color-emerald-700: #16805c;
+  --color-emerald-800: #12664a;
+  --color-emerald-900: #0f4f3a;
+  --color-emerald-950: #0b3528;
+
+  --color-cyan-50: #effafa;
+  --color-cyan-100: #d5f3f3;
+  --color-cyan-200: #b0e8e8;
+  --color-cyan-300: #8fdede;
+  --color-cyan-400: #5cc8c8;
+  --color-cyan-500: #2fb0b0;
+  --color-cyan-600: #1f9494;
+  --color-cyan-700: #187777;
+  --color-cyan-800: #135e5e;
+  --color-cyan-900: #0e4545;
+  --color-cyan-950: #0a3030;
+
+  --color-amber-50: #fff8e6;
+  --color-amber-100: #fdefc8;
+  --color-amber-200: #fbe3a0;
+  --color-amber-300: #fcd97a;
+  --color-amber-400: #f7c64f;
+  --color-amber-500: #f2b630;
+  --color-amber-600: #d99a14;
+  --color-amber-700: #b37c0c;
+  --color-amber-800: #6b4b07;
+  --color-amber-900: #4a3608;
+  --color-amber-950: #2e2205;
+
+  --color-rose-50: #fff1f3;
+  --color-rose-100: #ffe0e6;
+  --color-rose-200: #fecdd6;
+  --color-rose-300: #fda4b4;
+  --color-rose-400: #fb7189;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-rose-800: #7a1230;
+  --color-rose-900: #4c1020;
+  --color-rose-950: #2e0a14;
+
+  --color-purple-300: #c4b0ef;
+  --color-purple-400: #a98be3;
+  --color-purple-500: #8b6bc7;
+}
+
+/* Theme switch: the new theme spreads from the button in a circle */
+:root[data-theme-switch]::view-transition-old(root),
+:root[data-theme-switch]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Language switch: a soft cross-fade while the layout mirrors */
+:root:not([data-theme-switch])::view-transition-old(root),
+:root:not([data-theme-switch])::view-transition-new(root) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@layer base {
+  html { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+  body {
+    background-color: var(--color-mint-soft);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  ::selection { background: var(--color-beak); color: var(--color-ink); }
+  :focus-visible { outline: 2.5px solid var(--color-beak); outline-offset: 2px; border-radius: 10px; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* Press states on the older pages ease in and out instead of snapping */
+  button, a, [role="button"] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity, text-decoration-color;
+    transition-duration: 280ms;
+    transition-timing-function: var(--ease-soft);
+  }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 99px; border: 2px solid var(--color-mint-soft); }
+
+
+/* Maths always reads left to right, even inside Arabic text */
+.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.08em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+/* Soft entrance used by the older pages' "animate-in" classes */
+@keyframes soft-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.animate-in { animation: soft-in 0.5s var(--ease-soft) both; }
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.05); }
+}
+.animate-pulse-slow { animation: pulseSlow 6s ease-in-out infinite; }
+
+/* Owl blink: eyes close briefly every few seconds */
+@keyframes owl-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+.owl-eye { transform-box: fill-box; transform-origin: center; animation: owl-blink 4.8s var(--ease-soft) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
