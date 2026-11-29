@@ -1,6 +1,6 @@
-# EduAI: your own notes, taught back to you
+# BUma: your own notes, taught back to you
 
-**EduAI turns a student's own study material (a PDF, a scanned PDF, or photos of notebook pages) into a clear lesson, a quiz on exactly that material, review cards, and a study plan up to the exam.** The AI runs through **Firebase AI Logic hybrid inference**: Gemini Nano on the student's device when Chrome has it, the cloud model when it doesn't.
+**BUma turns a student's own study material (a PDF, a scanned PDF, or photos of notebook pages) into a clear lesson, a quiz on exactly that material, review cards, and a study plan up to the exam.** The AI runs through **Firebase AI Logic hybrid inference**: Gemini Nano on the student's device when Chrome has it, the cloud model when it doesn't.
 
 Built for the **#BuildHybridAI 2026** hackathon, Web (Chrome) platform.
 
@@ -10,7 +10,7 @@ Built for the **#BuildHybridAI 2026** hackathon, Web (Chrome) platform.
 
 Students revise from material their teacher gave them: handouts, slides, photocopied pages, notes in a notebook. Generic AI tutors explain *a* topic, not *their* lesson, and they invent facts the exam won't ask about. Many students also study on shared or low-end laptops, with patchy internet and no budget for AI subscriptions, and they don't want their notes sent to a server for every small question.
 
-## What EduAI does
+## What BUma does
 
 1. **Upload what you study from.** A PDF, a scanned PDF, or up to 10 phone photos of pages. Scanned pages and photos are read with AI (OCR).
 2. **Get a lesson made from it.** A structured explanation in clear Arabic (or the material's language), with headings, key points, and formulas rendered properly (LaTeX).
@@ -19,7 +19,7 @@ Students revise from material their teacher gave them: handouts, slides, photoco
 5. **Practise your mistakes.** One tap makes a new quiz with *different* questions on the ideas you got wrong.
 6. **Ask Master Shifu, the tutor.** Select any sentence in the lesson and ask about it; answers stay grounded in your material.
 7. **Remember it.** Review cards with spaced repetition (Leitner boxes), swipe or keyboard.
-8. **Plan to the exam.** Pick the exam date and lessons; EduAI spreads reading, cards and quizzes over the days left, and ticks tasks off as you finish them.
+8. **Plan to the exam.** Pick the exam date and lessons; BUma spreads reading, cards and quizzes over the days left, and ticks tasks off as you finish them.
 9. **Stay motivated.** Real study-time tracking, streaks, achievements, and a class code so a teacher can see the class's progress.
 
 Arabic and English UI (right-to-left aware), light and dark themes, responsive from phone to desktop, read-aloud for lessons. Lessons and question banks can be deleted along with everything made from them (quizzes, cards, plan tasks).

@@ -1,5 +1,5 @@
 /**
- * EduAI's AI layer: every prompt goes through Firebase AI Logic hybrid
+ * BUma's AI layer: every prompt goes through Firebase AI Logic hybrid
  * inference.
  *
  * How work is routed

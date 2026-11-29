@@ -87,7 +87,7 @@ export const Navbar: React.FC = () => {
           boxShadow: scrolled ? '0 10px 30px -12px rgba(5,25,19,0.28)' : '0 0px 0px 0px rgba(5,25,19,0)',
         }}
         transition={{ duration: 0.45, ease: softEase }}
-        className="w-full lg:mx-auto lg:max-w-6xl flex items-center justify-between gap-2 sm:gap-3 rounded-none lg:rounded-[22px] bg-paper/90 backdrop-blur-xl border-b lg:border border-line px-3.5 sm:px-4"
+        className="w-full min-h-16 lg:min-h-0 lg:mx-auto lg:max-w-6xl flex items-center justify-between gap-2 sm:gap-3 rounded-none lg:rounded-[22px] bg-paper/90 backdrop-blur-xl border-b lg:border border-line px-3.5 sm:px-4"
       >
         {/* Brand */}
         <motion.button
@@ -98,9 +98,9 @@ export const Navbar: React.FC = () => {
           aria-label={t('nav.home')}
         >
           <motion.span variants={{ hover: { rotate: -6, scale: 1.05 }, pressed: { rotate: -8, scale: 0.9 } }} transition={spring} className="block">
-            <Owl size={34} />
+            <Owl size={36} />
           </motion.span>
-          <span className="font-display text-xl sm:text-[22px] font-extrabold text-ink leading-none pt-0.5">EduAI</span>
+          <span className="font-display text-xl sm:text-[22px] font-extrabold text-ink leading-none pt-0.5">BUma</span>
         </motion.button>
 
         {/* Desktop tabs with a sliding pill */}
@@ -134,7 +134,7 @@ export const Navbar: React.FC = () => {
           <Pressable
             onClick={() => go('progress')}
             highlight="bg-beak/45"
-            className="flex gap-1.5 rounded-full bg-beak-soft px-3 py-1.5 text-[13px] font-semibold text-ink"
+            className="flex gap-1.5 rounded-full bg-beak-soft px-3 py-2 text-sm sm:px-3 sm:py-1.5 sm:text-[13px] font-semibold text-ink"
             title={t('nav.streak')}
           >
             <Flame size={15} className="text-[#d9901a] fill-beak" />
@@ -147,7 +147,7 @@ export const Navbar: React.FC = () => {
 
           <Pressable
             onClick={() => setIsNotificationsModalOpen(true)}
-            className="grid place-items-center size-9 rounded-full text-ink"
+            className="grid place-items-center size-10 sm:size-9 rounded-full text-ink"
             aria-label={`${t('nav.notifications')}${unreadCount ? `, ${t('nav.unread', { n: unreadCount })}` : ''}`}
           >
             <Bell size={18} />
@@ -166,7 +166,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setIsMobileMenuOpen(true)}
             aria-label="القائمة"
             title="القائمة"
-            className="lg:hidden grid place-items-center size-9 rounded-full text-ink hover:bg-mint transition-colors"
+            className="lg:hidden grid place-items-center size-10 rounded-full text-ink hover:bg-mint transition-colors"
           >
             <Menu size={22} />
           </Pressable>

@@ -99,7 +99,7 @@ export const MobileNav: React.FC = () => {
                 <Pressable
                   onClick={() => setIsMobileMenuOpen(false)}
                   aria-label={t('nav.back' as any) || 'إغلاق'}
-                  className="grid place-items-center size-9 shrink-0 rounded-full bg-paper text-muted hover:text-ink shadow-sm border border-line"
+                  className="grid place-items-center size-10 shrink-0 rounded-full bg-paper text-muted hover:text-ink shadow-sm border border-line"
                 >
                   <X size={18} />
                 </Pressable>
@@ -122,7 +122,7 @@ export const MobileNav: React.FC = () => {
                             onClick={() => go(id)}
                             highlight={active ? 'bg-mint' : 'bg-mint-soft'}
                             contentClassName="justify-between"
-                            className={`w-full flex items-center rounded-2xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-200 ${
+                            className={`w-full flex items-center rounded-2xl px-3.5 py-3 text-base font-medium transition-colors duration-200 ${
                               active
                                 ? 'bg-ink text-paper shadow-md'
                                 : 'text-ink hover:bg-mint/60'
@@ -130,7 +130,7 @@ export const MobileNav: React.FC = () => {
                           >
                             <span className="flex items-center gap-3 min-w-0">
                               <span
-                                className={`grid place-items-center size-8 rounded-xl transition-colors ${
+                                className={`grid place-items-center size-9 rounded-xl transition-colors ${
                                   active
                                     ? 'bg-paper/20 text-beak'
                                     : 'bg-mint text-feather'
@@ -161,7 +161,7 @@ export const MobileNav: React.FC = () => {
                 {/* Theme Toggle */}
                 <Pressable
                   onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl border border-line bg-paper py-2.5 px-3 text-xs font-semibold text-ink shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl border border-line bg-paper py-3 px-3 text-sm font-semibold text-ink shadow-sm"
                 >
                   {theme === 'dark' ? <Sun size={16} className="text-beak" /> : <Moon size={16} className="text-feather" />}
                   <span>{theme === 'dark' ? t('pref.light') : t('pref.dark')}</span>
@@ -170,7 +170,7 @@ export const MobileNav: React.FC = () => {
                 {/* Language Toggle */}
                 <Pressable
                   onClick={() => toggleLang()}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl border border-line bg-paper py-2.5 px-3 text-xs font-semibold text-ink shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl border border-line bg-paper py-3 px-3 text-sm font-semibold text-ink shadow-sm"
                 >
                   <Languages size={16} className="text-feather" />
                   <span>{t('pref.language')}</span>
@@ -183,7 +183,7 @@ export const MobileNav: React.FC = () => {
                   setIsMobileMenuOpen(false);
                   logout();
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-2xl py-2.5 px-3 text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                className="w-full flex items-center justify-center gap-2 rounded-2xl py-3 px-3 text-sm font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
               >
                 <LogOut size={16} className="rtl:-scale-x-100" />
                 <span>{t('nav.signOut')}</span>

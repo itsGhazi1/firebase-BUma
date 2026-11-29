@@ -180,7 +180,7 @@ export const LessonDetailPage: React.FC = () => {
               </span>
             )}
           </div>
-          <h1 className="mt-3 font-display text-[32px] sm:text-[44px] leading-[1.15] font-extrabold text-ink" dir="auto">{lesson.title}</h1>
+          <h1 className="mt-3 font-display text-[28px] sm:text-[44px] leading-[1.15] font-extrabold text-ink" dir="auto">{lesson.title}</h1>
           {lesson.summary && <p className="mt-3 text-lg text-muted leading-relaxed" dir="auto">{lesson.summary}</p>}
 
           <div className="mt-6 flex flex-wrap gap-2.5">
@@ -256,7 +256,7 @@ export const LessonDetailPage: React.FC = () => {
 
         <motion.article ref={articleRef} variants={rise} className="rounded-[28px] border border-line bg-paper px-5 py-7 sm:px-10 sm:py-10">
           <p className="mb-5 text-sm text-muted">{t('selectTip')}</p>
-          <Markdown className="text-[17px] leading-[1.9] text-ink">{lesson.content}</Markdown>
+          <Markdown className="text-base sm:text-[17px] leading-[1.9] text-ink">{lesson.content}</Markdown>
         </motion.article>
         <SelectionAsk containerRef={articleRef} label={t('askThis')} onAsk={askAbout} />
 

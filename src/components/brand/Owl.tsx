@@ -1,13 +1,13 @@
 import React from 'react';
 
-/** The EduAI owl, drawn as SVG so it stays crisp and can blink. */
+/** The BUma owl, drawn as SVG so it stays crisp and can blink. */
 export const Owl: React.FC<{ size?: number; className?: string; blink?: boolean; ring?: boolean }> = ({
   size = 40,
   className,
   blink = true,
   ring = true,
 }) => (
-  <svg width={size} height={size} viewBox="0 0 120 120" className={className} role="img" aria-label="EduAI owl">
+  <svg width={size} height={size} viewBox="0 0 120 120" className={className} role="img" aria-label="BUma owl">
     {ring && <circle cx="60" cy="60" r="60" fill="#E6F4EE" />}
     {/* wings */}
     <ellipse cx="28" cy="74" rx="12" ry="22" fill="#0F6E4F" transform="rotate(12 28 74)" />

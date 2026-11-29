@@ -18,7 +18,7 @@ import { Bar, Button, EmptyState, Loading, Notice, Page, PageHeader, Panel, inpu
 const dict = {
   en: {
     title: 'Study plan',
-    subtitle: 'Tell EduAI when your exam is. It spreads reading, cards and quizzes over the days you have.',
+    subtitle: 'Tell BUma when your exam is. It spreads reading, cards and quizzes over the days you have.',
     loading: 'Loading your plan…',
     noLessonsTitle: 'Upload a lesson first',
     noLessonsBody: 'A plan is built from your lessons. Upload a class PDF to get started.',
@@ -63,7 +63,7 @@ const dict = {
   },
   ar: {
     title: 'خطة المذاكرة',
-    subtitle: 'أخبر EduAI بموعد امتحانك، وسيوزّع القراءة والبطاقات والاختبارات على الأيام المتبقية.',
+    subtitle: 'أخبر BUma بموعد امتحانك، وسيوزّع القراءة والبطاقات والاختبارات على الأيام المتبقية.',
     loading: 'جارٍ تحميل خطتك…',
     noLessonsTitle: 'ارفع درساً أولاً',
     noLessonsBody: 'الخطة تُبنى من دروسك. ارفع ملف PDF لتبدأ.',
@@ -272,7 +272,7 @@ export const StudyPlanPage: React.FC = () => {
         <div className="relative z-10">
           {daysLeft > 0 ? (
             <p className="flex items-baseline gap-3">
-              <span className="font-display text-[64px] sm:text-[80px] font-extrabold leading-none"><CountUp to={daysLeft} /></span>
+              <span className="font-display text-[48px] sm:text-[80px] font-extrabold leading-none"><CountUp to={daysLeft} /></span>
               <span className="text-lg sm:text-xl font-semibold" dir="auto">{t(daysLeft === 1 ? 'dayLeft' : 'daysLeft', { exam: plan.examTitle })}</span>
             </p>
           ) : (

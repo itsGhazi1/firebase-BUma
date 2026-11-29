@@ -184,9 +184,9 @@ export const DashboardPage: React.FC = () => {
         </div>
       </motion.section>
 
-      <div className="grid lg:grid-cols-[1.6fr_1fr] gap-6">
+      <div className="grid min-w-0 lg:grid-cols-[1.6fr_1fr] gap-6">
         {/* Getting started: a real sequence, so it is numbered */}
-        <motion.section variants={rise} className="rounded-[28px] bg-paper border border-line p-6 sm:p-7">
+        <motion.section variants={rise} className="min-w-0 rounded-[28px] bg-paper border border-line p-4 sm:p-7">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-2xl font-bold text-ink">{t('dash.lessons')}</h2>
             {recent.length > 0 && (
@@ -238,7 +238,7 @@ export const DashboardPage: React.FC = () => {
         </motion.section>
 
         {/* Practice */}
-        <motion.section variants={rise} className="relative overflow-hidden rounded-2xl sm:rounded-[28px] bg-feather p-5 sm:p-7 text-paper">
+        <motion.section variants={rise} className="min-w-0 relative overflow-hidden rounded-2xl sm:rounded-[28px] bg-feather p-5 sm:p-7 text-paper">
           <h2 className="text-2xl font-bold">{t('dash.practice')}</h2>
           {/* Cards due today come first: they are the quickest win */}
           <p className="mt-1 text-paper/85 max-w-[30ch]">{cardsDue > 0 ? t('dash.dueCards', { n: cardsDue }) : t('dash.practiceBody')}</p>

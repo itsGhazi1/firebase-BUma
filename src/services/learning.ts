@@ -15,7 +15,9 @@ export async function signInStudent(email: string, password: string) {
   const { signInWithEmailAndPassword } = await importFirebaseModule('firebase/auth');
   const { auth } = await getFirebaseServices();
   const credential = await signInWithEmailAndPassword(auth, email, password);
-  return syncStudent(credential.user.uid, credential.user.email || email, credential.user.displayName || 'Student');
+  const student = await syncStudent(credential.user.uid, credential.user.email || email, credential.user.displayName || 'Student');
+  await syncFirebaseDisplayName(credential.user, student);
+  return student;
 }
 
 export async function registerStudent(name: string, email: string, password: string, grade: string, role: 'student' | 'teacher' = 'student') {
@@ -44,9 +46,17 @@ async function syncStudent(uid: string, email: string, name: string): Promise<Us
   return user;
 }
 
+async function syncFirebaseDisplayName(firebaseUser: import('firebase/auth').User, student: User) {
+  if (!student.name || firebaseUser.displayName === student.name) return;
+  const { updateProfile } = await importFirebaseModule('firebase/auth');
+  await updateProfile(firebaseUser, { displayName: student.name });
+}
+
 export async function syncStudentProfile(firebaseUser: import('firebase/auth').User) {
   requireFirebase();
-  return syncStudent(firebaseUser.uid, firebaseUser.email || '', firebaseUser.displayName || 'Student');
+  const student = await syncStudent(firebaseUser.uid, firebaseUser.email || '', firebaseUser.displayName || 'Student');
+  await syncFirebaseDisplayName(firebaseUser, student);
+  return student;
 }
 
 export async function resetStudentPassword(email: string) {
@@ -130,7 +140,7 @@ export async function saveStudentLesson(uid: string, lesson: Lesson) {
 export async function getStudentAIResponse(queryText: string, context = '', history: { sender: 'user' | 'ai'; text: string }[] = [], deviceOnly = false) {
   const recent = history.slice(-6).map((m) => `${m.sender === 'user' ? 'Student' : 'Shifu'}: ${m.text.slice(0, 600)}`).join('\n');
   const build = (material: string) =>
-    `You are Master Shifu (in Arabic: المعلّم شيفو), EduAI's wise and patient tutor. Answer the student's question in the language they wrote in (Arabic by default), clearly and briefly, using Markdown for lists and **bold** key terms, and LaTeX between $...$ for maths. Base claims about the lesson only on the study material below; if it does not cover the question, say so.\n` +
+    `You are Master Shifu (in Arabic: المعلّم شيفو), BUma's wise and patient tutor. Answer the student's question in the language they wrote in (Arabic by default), clearly and briefly, using Markdown for lists and **bold** key terms, and LaTeX between $...$ for maths. Base claims about the lesson only on the study material below; if it does not cover the question, say so.\n` +
     (material ? `STUDY MATERIAL:\n${material}\n\n` : '') +
     (recent ? `CONVERSATION SO FAR:\n${recent}\n\n` : '') +
     `STUDENT QUESTION:\n${queryText}`;

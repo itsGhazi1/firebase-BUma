@@ -160,7 +160,7 @@ export const ProfilePage: React.FC = () => {
           </AchievementFrame>
         </motion.div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-[34px] sm:text-[42px] font-extrabold leading-tight" dir="auto">{u.name}</h1>
+          <h1 className="font-display text-[30px] sm:text-[42px] font-extrabold leading-tight" dir="auto">{u.name}</h1>
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-muted sm:justify-start">
             <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${currentUser.role === 'admin' ? 'bg-beak text-on-accent' : currentUser.role === 'teacher' ? 'bg-ink text-paper' : 'bg-mint text-feather'}`}>
               {currentUser.role === 'admin' ? <ShieldCheck size={13} /> : currentUser.role === 'teacher' ? <Presentation size={13} /> : <GraduationCap size={13} />}

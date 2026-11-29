@@ -14,7 +14,7 @@ export const rise: Variants = {
 
 /** Page wrapper that plays the staggered entrance for its direct motion children. */
 export const Page: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <motion.div variants={stagger} initial="hidden" animate="show" className={`space-y-6 sm:space-y-8 ${className}`}>
+  <motion.div variants={stagger} initial="hidden" animate="show" className={`space-y-4 sm:space-y-8 ${className}`}>
     {children}
   </motion.div>
 );
@@ -44,7 +44,7 @@ export const PageHeader: React.FC<{ title: string; subtitle?: string; action?: R
   <motion.header variants={rise} className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div className="min-w-0">
       {back}
-      <h1 className="font-display text-[32px] sm:text-[42px] leading-[1.1] font-extrabold text-ink">{title}</h1>
+      <h1 className="font-display text-[28px] sm:text-[42px] leading-[1.1] font-extrabold text-ink">{title}</h1>
       {subtitle && <p className="mt-1.5 text-muted max-w-[60ch]">{subtitle}</p>}
     </div>
     {action && <div className="flex flex-wrap gap-2.5 shrink-0">{action}</div>}
@@ -61,7 +61,7 @@ export const Panel: React.FC<React.HTMLAttributes<HTMLElement> & { as?: 'section
   };
   const Tag = motion[as];
   return (
-    <Tag variants={rise} className={`rounded-[28px] p-5 sm:p-7 ${tones[tone]} ${className}`} {...(rest as object)}>
+    <Tag variants={rise} className={`rounded-[28px] p-4 sm:p-7 ${tones[tone]} ${className}`} {...(rest as object)}>
       {children}
     </Tag>
   );

@@ -133,7 +133,7 @@ const ReviewCard: React.FC<{
       >
         <div className={`${face} border-line bg-paper`}>
           <span className="text-sm font-medium text-feather">{labels.q}</span>
-          <p className="m-auto text-center font-display text-2xl sm:text-3xl font-bold leading-snug text-ink"><Markdown inline>{front}</Markdown></p>
+          <p className="m-auto text-center font-display text-xl sm:text-3xl font-bold leading-snug text-ink"><Markdown inline>{front}</Markdown></p>
         </div>
         <div className={`${face} border-whisker bg-mint [transform:rotateY(180deg)]`}>
           <span className="text-sm font-medium text-feather">{labels.a}</span>
@@ -256,7 +256,7 @@ export const FlashcardsPage: React.FC = () => {
             <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: [20, -12, 0], opacity: 1 }} transition={{ duration: 0.8, ease: softEase }}>
               <Owl size={120} />
             </motion.div>
-            <h1 className="mt-5 font-display text-[36px] font-extrabold">{t('doneTitle')}</h1>
+            <h1 className="mt-5 font-display text-[30px] sm:text-[36px] font-extrabold">{t('doneTitle')}</h1>
             <p className="mt-1 max-w-[40ch] text-muted">
               {stats.again ? t('doneBody', { n: stats.reviewed, m: stats.again }) : t('doneBodyAll', { n: stats.reviewed })}
             </p>

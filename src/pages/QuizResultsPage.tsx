@@ -140,15 +140,15 @@ export const QuizResultsPage: React.FC = () => {
             <Owl size={76} />
           </motion.div>
         </div>
-        <h1 className="mt-6 font-display text-[36px] sm:text-[44px] font-extrabold leading-tight text-ink">{passed ? t('passTitle') : t('tryTitle')}</h1>
+        <h1 className="mt-6 font-display text-[30px] sm:text-[44px] font-extrabold leading-tight text-ink">{passed ? t('passTitle') : t('tryTitle')}</h1>
         <p className="mt-1 max-w-[46ch] text-muted">{passed ? t('passBody') : t('tryBody')}</p>
         <p className="mt-1 text-sm text-muted" dir="auto">{result.quizTitle}</p>
       </motion.section>
 
       <motion.dl variants={rise} className="grid grid-cols-3 divide-x divide-line rtl:divide-x-reverse rounded-[24px] border border-line bg-paper py-4 text-center">
-        <div><dt className="text-xs text-muted">{t('score')}</dt><dd className="mt-1 font-display text-xl font-bold">{t('correct', { a: result.score, b: result.totalQuestions })}</dd></div>
-        <div><dt className="text-xs text-muted">{t('time')}</dt><dd className="mt-1 font-display text-xl font-bold">{t('min', { m: Math.floor(result.timeTakenSeconds / 60), s: result.timeTakenSeconds % 60 })}</dd></div>
-        <div><dt className="text-xs text-muted">{t('xp')}</dt><dd className="mt-1 font-display text-xl font-bold text-[#b07a00] dark:text-beak">+<CountUp to={result.xpEarned} delay={0.5} /></dd></div>
+        <div><dt className="text-xs text-muted">{t('score')}</dt><dd className="mt-1 font-display text-base sm:text-xl font-bold">{t('correct', { a: result.score, b: result.totalQuestions })}</dd></div>
+        <div><dt className="text-xs text-muted">{t('time')}</dt><dd className="mt-1 font-display text-base sm:text-xl font-bold">{t('min', { m: Math.floor(result.timeTakenSeconds / 60), s: result.timeTakenSeconds % 60 })}</dd></div>
+        <div><dt className="text-xs text-muted">{t('xp')}</dt><dd className="mt-1 font-display text-base sm:text-xl font-bold text-[#b07a00] dark:text-beak">+<CountUp to={result.xpEarned} delay={0.5} /></dd></div>
       </motion.dl>
 
       <motion.div variants={rise} className="flex flex-col items-center gap-2">

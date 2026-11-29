@@ -16,7 +16,7 @@ export const AuthShell: React.FC<{ title: string; subtitle: string; children: Re
     <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-feather p-12 text-paper">
       <div className="flex items-center gap-2">
         <Owl size={36} />
-        <span className="font-display text-2xl font-extrabold leading-none pt-1">EduAI</span>
+        <span className="font-display text-2xl font-extrabold leading-none pt-1">BUma</span>
       </div>
 
       <motion.div
@@ -55,9 +55,9 @@ export const AuthShell: React.FC<{ title: string; subtitle: string; children: Re
       >
         <div className="lg:hidden mb-8 flex flex-col items-center gap-2">
           <Owl size={84} />
-          <span className="font-display text-2xl font-extrabold text-ink">EduAI</span>
+          <span className="font-display text-2xl font-extrabold text-ink">BUma</span>
         </div>
-        <h1 className="text-[34px] leading-tight font-extrabold text-ink">{title}</h1>
+        <h1 className="text-[28px] sm:text-[34px] leading-tight font-extrabold text-ink">{title}</h1>
         <p className="mt-1 text-muted">{subtitle}</p>
         <div className="mt-8">{children}</div>
       </motion.div>

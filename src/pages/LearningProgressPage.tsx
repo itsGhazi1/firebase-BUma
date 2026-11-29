@@ -42,7 +42,7 @@ const dict = {
     dayMinutes: '{day}: {m} min',
     today: 'Today',
     howTitle: 'How time is counted',
-    howBody: 'Time counts while a lesson, quiz or Master Shifu is open and you are active. Your streak grows by one for every day you open EduAI; a new day starts at midnight, Cairo time.',
+    howBody: 'Time counts while a lesson, quiz or Master Shifu is open and you are active. Your streak grows by one for every day you open BUma; a new day starts at midnight, Cairo time.',
   },
   ar: {
     title: 'التقدّم',
@@ -69,7 +69,7 @@ const dict = {
     dayMinutes: '{day}: {m} دقيقة',
     today: 'اليوم',
     howTitle: 'كيف يُحسب الوقت',
-    howBody: 'يُحسب الوقت وأنت تستخدم درساً أو اختباراً أو المعلّم شيفو. وتزيد أيامك المتتالية يوماً مع كل يوم تفتح فيه EduAI، ويبدأ اليوم الجديد الساعة 12 منتصف الليل بتوقيت القاهرة.',
+    howBody: 'يُحسب الوقت وأنت تستخدم درساً أو اختباراً أو المعلّم شيفو. وتزيد أيامك المتتالية يوماً مع كل يوم تفتح فيه BUma، ويبدأ اليوم الجديد الساعة 12 منتصف الليل بتوقيت القاهرة.',
   },
 };
 
@@ -107,17 +107,17 @@ export const LearningProgressPage: React.FC = () => {
       <Panel className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="flex items-center gap-1.5 text-sm text-muted"><Clock size={15} className="text-feather" /> {t('hours')}</p>
-          <p className="mt-1 font-display text-[34px] font-bold leading-tight"><CountUp to={currentUser.studyHours} decimals={currentUser.studyHours % 1 ? 1 : 0} /></p>
+          <p className="mt-1 font-display text-[28px] sm:text-[34px] font-bold leading-tight"><CountUp to={currentUser.studyHours} decimals={currentUser.studyHours % 1 ? 1 : 0} /></p>
           <Bar value={hoursPct} className="h-2 mt-1" />
           <p className="mt-1.5 text-xs text-muted">{t('hoursOf', { a: currentUser.studyHours, b: currentUser.targetWeeklyHours })}</p>
         </div>
         <div>
           <p className="flex items-center gap-1.5 text-sm text-muted"><Flame size={15} className="text-[#d9901a] fill-beak" /> {t('streak')}</p>
-          <p className="mt-1 font-display text-[34px] font-bold leading-tight"><CountUp to={currentUser.streak} /> <span className="text-base text-muted">{t('days')}</span></p>
+          <p className="mt-1 font-display text-[28px] sm:text-[34px] font-bold leading-tight"><CountUp to={currentUser.streak} /> <span className="text-base text-muted">{t('days')}</span></p>
         </div>
         <div>
           <p className="flex items-center gap-1.5 text-sm text-muted"><Check size={15} className="text-feather" /> {t('quizzes')}</p>
-          <p className="mt-1 font-display text-[34px] font-bold leading-tight"><CountUp to={currentUser.quizzesCompleted} /></p>
+          <p className="mt-1 font-display text-[28px] sm:text-[34px] font-bold leading-tight"><CountUp to={currentUser.quizzesCompleted} /></p>
         </div>
         <div>
           <div className="flex items-baseline justify-between text-sm"><span className="text-muted">{t('level', { n: currentUser.level })}</span><span className="font-semibold">{currentUser.xp.toLocaleString()} XP</span></div>

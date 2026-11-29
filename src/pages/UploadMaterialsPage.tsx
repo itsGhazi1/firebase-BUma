@@ -18,7 +18,7 @@ import { Bar, Button, Notice, Page, PageHeader, Panel, Reveal, rise } from '../c
 const dict = {
   en: {
     title: 'Upload your material',
-    subtitle: 'A PDF, a scanned PDF, or photos of your notes. EduAI reads it and turns it into a lesson and a short quiz.',
+    subtitle: 'A PDF, a scanned PDF, or photos of your notes. BUma reads it and turns it into a lesson and a short quiz.',
     noFirebase: 'Uploading needs Firebase. Add your project settings to .env.local, then sign in.',
     drop: 'Drop a PDF or photos here',
     dropActive: 'Let go to add them',
@@ -30,7 +30,7 @@ const dict = {
     addMore: 'Add photos',
     photos: '{n} photos',
     photo1: '1 photo',
-    makeTitle: 'What should EduAI make?',
+    makeTitle: 'What should BUma make?',
     lessonOpt: 'Lesson and quiz',
     lessonBody: 'A clear explanation in Arabic, then 5 questions to check yourself.',
     quizOpt: 'Quiz only',
@@ -72,7 +72,7 @@ const dict = {
   },
   ar: {
     title: 'ارفع مادتك',
-    subtitle: 'ملف PDF، أو PDF مصوّر، أو صور لملاحظاتك. يقرؤها EduAI ويحوّلها إلى درس واختبار قصير.',
+    subtitle: 'ملف PDF، أو PDF مصوّر، أو صور لملاحظاتك. يقرؤها BUma ويحوّلها إلى درس واختبار قصير.',
     noFirebase: 'الرفع يحتاج Firebase. أضف إعدادات مشروعك في ‎.env.local ثم سجّل الدخول.',
     drop: 'اسحب ملف PDF أو صوراً إلى هنا',
     dropActive: 'أفلت لإضافتها',
@@ -84,7 +84,7 @@ const dict = {
     addMore: 'أضف صوراً',
     photos: 'عدد الصور: {n}',
     photo1: 'صورة واحدة',
-    makeTitle: 'ماذا تريد أن يصنع EduAI؟',
+    makeTitle: 'ماذا تريد أن يصنع BUma؟',
     lessonOpt: 'درس واختبار',
     lessonBody: 'شرح واضح بالعربية، ثم 5 أسئلة لتختبر نفسك.',
     quizOpt: 'اختبار فقط',
