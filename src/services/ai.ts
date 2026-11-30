@@ -4,9 +4,9 @@
  *
  * How work is routed
  *   - Short work (a tutor question, a short PDF, review cards, OCR of one page)
- *     is sent with PREFER_ON_DEVICE: Gemini Nano in Chrome answers when it is
- *     available (private, free, works offline), and the SDK falls back to the
- *     cloud model when it isn't.
+ *     is sent with PREFER_ON_DEVICE on desktop: Gemini Nano in Chrome answers
+ *     when it is available, and the SDK falls back to the cloud model when it
+ *     isn't. Mobile devices use the cloud model.
  *   - Long work (a long PDF) is sent with PREFER_IN_CLOUD, because the
  *     on-device model has a ~9k token window.
  *   - Settings → "Always in the cloud" sends everything with PREFER_IN_CLOUD.
@@ -30,9 +30,15 @@ export type InferenceSource = 'on_device' | 'in_cloud';
 export type Route = 'device-first' | 'cloud-first' | 'device-only';
 type JsonSchema = Record<string, unknown>;
 
+function isMobileDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+    || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+}
+
 /** The student can force the cloud in Settings; otherwise length decides. */
 export function chooseRoute(promptLength: number): Route {
-  if (localStorage.getItem('eduai_aiMode') === 'cloud') return 'cloud-first';
+  if (isMobileDevice() || localStorage.getItem('eduai_aiMode') === 'cloud') return 'cloud-first';
   return promptLength <= DEVICE_PROMPT_LIMIT ? 'device-first' : 'cloud-first';
 }
 
