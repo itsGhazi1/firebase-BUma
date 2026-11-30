@@ -37,7 +37,7 @@ declare module 'firebase/storage' {
 }
 declare module 'firebase/app-check' {
   export function initializeAppCheck(app: unknown, options: unknown): unknown;
-  export class ReCaptchaV3Provider { constructor(siteKey: string) }
+  export class ReCaptchaEnterpriseProvider { constructor(siteKey: string) }
 }
 declare module 'firebase/ai' {
   export enum InferenceMode { PREFER_ON_DEVICE, ONLY_ON_DEVICE, PREFER_IN_CLOUD, ONLY_IN_CLOUD }

@@ -9,8 +9,8 @@ const firebaseConfig = {
 
 export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId);
 export { firebaseConfig };
-/** In development App Check uses the debug provider; a deployed build needs a reCAPTCHA v3 site key. */
-export const isAppCheckConfigured = Boolean(import.meta.env.DEV || import.meta.env.VITE_RECAPTCHA_V3_SITE_KEY);
+/** In development App Check uses the debug provider; deployed builds need a reCAPTCHA Enterprise site key. */
+export const isAppCheckConfigured = Boolean(import.meta.env.DEV || import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY);
 export let firebaseApp: unknown = null;
 export let auth: unknown = null;
 export let db: unknown = null;
@@ -32,13 +32,13 @@ export const getFirebaseServices = async () => {
       (self as typeof self & { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN = import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN || true;
     }
     try {
-      const { initializeAppCheck, ReCaptchaV3Provider } = await importFirebaseModule('firebase/app-check');
-      const siteKey = import.meta.env.VITE_RECAPTCHA_V3_SITE_KEY;
+      const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await importFirebaseModule('firebase/app-check');
+      const siteKey = import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
       if (siteKey || import.meta.env.DEV) {
         // In debug mode the provider is bypassed, so a placeholder key is fine in development
-        initializeAppCheck(firebaseApp, { provider: new ReCaptchaV3Provider(siteKey || 'debug-mode-placeholder'), isTokenAutoRefreshEnabled: true });
+        initializeAppCheck(firebaseApp, { provider: new ReCaptchaEnterpriseProvider(siteKey || 'debug-mode-placeholder'), isTokenAutoRefreshEnabled: true });
       } else {
-        console.warn('App Check is not set up: add VITE_RECAPTCHA_V3_SITE_KEY for deployed builds. Firebase AI Logic requests will be rejected.');
+        console.warn('App Check is not set up: add VITE_RECAPTCHA_ENTERPRISE_SITE_KEY for deployed builds. Firebase AI Logic requests will be rejected.');
       }
     } catch (error) { console.warn('App Check initialization failed. Check your reCAPTCHA or debug token setup.', error); }
   }

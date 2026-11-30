@@ -50,7 +50,7 @@ All AI calls go through one module: [`src/services/ai.ts`](src/services/ai.ts). 
 
 **Other Firebase products**
 
-- **App Check** (required by AI Logic): reCAPTCHA v3 in production, the debug provider in development ([`src/services/firebase.ts`](src/services/firebase.ts)).
+- **App Check** (required by AI Logic): reCAPTCHA Enterprise in production, the debug provider in development ([`src/services/firebase.ts`](src/services/firebase.ts)).
 - **Authentication** (email/password).
 - **Firestore**: lessons, quizzes, results, review decks, study plan, classes. Rules in [`firestore.rules`](firestore.rules).
 - **Cloud Storage** (optional, Blaze plan): keeps the original files when `VITE_FIREBASE_STORAGE_ENABLED=true`. Off by default, so the app runs on the free Spark plan; lessons are saved in Firestore either way.
@@ -78,7 +78,7 @@ Requirements: Node 20+, a Firebase project, and for on-device AI **Chrome 139+ o
 
 ## Deploy
 
-1. Register a **reCAPTCHA v3** key for your domain, add it in **App Check → Apps → reCAPTCHA**, and set `VITE_RECAPTCHA_V3_SITE_KEY` in `.env.local` (or in your CI environment).
+1. Create a score-based **reCAPTCHA Enterprise** web key in Google Cloud Fraud Defense for your deployed domain (leave checkbox challenge off). Register the key in **Firebase App Check → Apps → Fraud Defense**, then set `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` in your deployment environment.
 2. `npm install -g firebase-tools`, `firebase login`, `firebase use <project-id>`.
 3. `npm run deploy` (builds and deploys Hosting).
 
