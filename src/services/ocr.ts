@@ -8,6 +8,7 @@
  * (JPEG input is supported on-device), the cloud model otherwise.
  */
 import { chooseRoute, generateFromImage } from './ai';
+import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
 export const MAX_OCR_PAGES = 20;
 export const MAX_IMAGES = 10;
@@ -80,8 +81,7 @@ function pageImage(canvas: HTMLCanvasElement): PageImage {
 /** Draws PDF pages to images, at about 1600 px on the long side. */
 export async function renderPdfPages(file: File, onProgress?: (p: ReadProgress) => void): Promise<{ pages: PageImage[]; total: number }> {
   const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
-  GlobalWorkerOptions.workerSrc = worker.default;
+  GlobalWorkerOptions.workerSrc = pdfWorker;
   const pdf = await getDocument({ data: await readFileAsArrayBuffer(file) }).promise;
   const count = Math.min(pdf.numPages, MAX_OCR_PAGES);
   const pages: PageImage[] = [];

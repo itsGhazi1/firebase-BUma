@@ -5,6 +5,7 @@ import { FlashcardDeck, Lesson, PlanTask, Quiz, QuizQuestion, StudyPlan, Uploade
 import { completeMatching } from './plan';
 import { newCard } from './srs';
 import { MAX_IMAGES, ReadProgress, imageFilesToPages, ocrPages, readFileAsArrayBuffer, renderPdfPages } from './ocr';
+import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
 const requireFirebase = () => {
   if (!isFirebaseConfigured) throw new Error('Firebase is not connected yet. Add your Firebase web app values to .env.local.');
@@ -169,8 +170,7 @@ export async function saveStudentQuizResult(uid: string, result: import('../type
 export async function extractPdfText(file: File): Promise<string> {
   // Loaded on demand; written literally so Vite bundles pdf.js and its worker
   const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
-  GlobalWorkerOptions.workerSrc = worker.default;
+  GlobalWorkerOptions.workerSrc = pdfWorker;
   const pdf = await getDocument({ data: await readFileAsArrayBuffer(file) }).promise;
   if (pdf.numPages > 60) throw new Error('This demo supports PDFs up to 60 pages.');
   let sourceText = '';
