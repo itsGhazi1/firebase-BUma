@@ -168,8 +168,8 @@ export async function saveStudentQuizResult(uid: string, result: import('../type
 /** Reads the selectable text of every page in the browser. */
 export async function extractPdfText(file: File): Promise<string> {
   // Loaded on demand; written literally so Vite bundles pdf.js and its worker
-  const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist');
-  const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+  const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
   GlobalWorkerOptions.workerSrc = worker.default;
   const pdf = await getDocument({ data: await file.arrayBuffer() }).promise;
   if (pdf.numPages > 60) throw new Error('This demo supports PDFs up to 60 pages.');

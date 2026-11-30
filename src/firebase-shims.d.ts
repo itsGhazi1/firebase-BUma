@@ -57,4 +57,4 @@ declare module 'pdfjs-dist' {
   }
   export function getDocument(options: { data: ArrayBuffer }): { promise: Promise<{ numPages: number; getPage(page: number): Promise<PDFPageProxy> }> };
 }
-declare module 'pdfjs-dist/build/pdf.worker.min.mjs?url' { const url: string; export default url }
+declare module 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url' { const url: string; export default url }

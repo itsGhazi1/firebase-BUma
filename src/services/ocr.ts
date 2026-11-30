@@ -40,8 +40,8 @@ function pageImage(canvas: HTMLCanvasElement): PageImage {
 
 /** Draws PDF pages to images, at about 1600 px on the long side. */
 export async function renderPdfPages(file: File, onProgress?: (p: ReadProgress) => void): Promise<{ pages: PageImage[]; total: number }> {
-  const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist');
-  const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+  const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
   GlobalWorkerOptions.workerSrc = worker.default;
   const pdf = await getDocument({ data: await file.arrayBuffer() }).promise;
   const count = Math.min(pdf.numPages, MAX_OCR_PAGES);
