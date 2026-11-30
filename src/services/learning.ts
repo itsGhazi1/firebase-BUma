@@ -4,7 +4,7 @@ import { BANK_SCHEMA, BankJson, CARDS_SCHEMA, CardsJson, LESSON_SCHEMA, LessonJs
 import { FlashcardDeck, Lesson, PlanTask, Quiz, QuizQuestion, StudyPlan, UploadedMaterial, User } from '../types';
 import { completeMatching } from './plan';
 import { newCard } from './srs';
-import { MAX_IMAGES, ReadProgress, imageFilesToPages, ocrPages, renderPdfPages } from './ocr';
+import { MAX_IMAGES, ReadProgress, imageFilesToPages, ocrPages, readFileAsArrayBuffer, renderPdfPages } from './ocr';
 
 const requireFirebase = () => {
   if (!isFirebaseConfigured) throw new Error('Firebase is not connected yet. Add your Firebase web app values to .env.local.');
@@ -171,7 +171,7 @@ export async function extractPdfText(file: File): Promise<string> {
   const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist/legacy/build/pdf.mjs');
   const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
   GlobalWorkerOptions.workerSrc = worker.default;
-  const pdf = await getDocument({ data: await file.arrayBuffer() }).promise;
+  const pdf = await getDocument({ data: await readFileAsArrayBuffer(file) }).promise;
   if (pdf.numPages > 60) throw new Error('This demo supports PDFs up to 60 pages.');
   let sourceText = '';
   for (let pageNo = 1; pageNo <= pdf.numPages; pageNo += 1) {

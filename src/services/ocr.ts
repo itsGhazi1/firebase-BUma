@@ -25,6 +25,45 @@ export type ReadProgress = { stage: 'text' | 'render' | 'ocr' | 'write' | 'save'
 
 const toJpeg = (canvas: HTMLCanvasElement, quality = 0.82) => canvas.toDataURL('image/jpeg', quality);
 
+export function readFileAsArrayBuffer(file: File): Promise<ArrayBuffer> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (reader.result instanceof ArrayBuffer) resolve(reader.result);
+      else reject(new Error(`Could not read ${file.name} as binary data.`));
+    };
+    reader.onerror = () => reject(reader.error ?? new Error(`Could not read ${file.name}.`));
+    reader.onabort = () => reject(new Error(`Reading ${file.name} was cancelled.`));
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+async function decodeImage(file: File): Promise<{ source: CanvasImageSource; width: number; height: number; dispose: () => void }> {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return { source: bitmap, width: bitmap.width, height: bitmap.height, dispose: () => bitmap.close() };
+    } catch {
+      // Fall back to an HTML image decoder for mobile browsers with partial bitmap support.
+    }
+  }
+
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    const loaded = new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error(`Could not decode image file "${file.name}".`));
+    });
+    image.src = url;
+    await loaded;
+    return { source: image, width: image.naturalWidth, height: image.naturalHeight, dispose: () => URL.revokeObjectURL(url) };
+  } catch (error) {
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+}
+
 function thumbOf(canvas: HTMLCanvasElement): string {
   const w = 160;
   const t = document.createElement('canvas');
@@ -43,7 +82,7 @@ export async function renderPdfPages(file: File, onProgress?: (p: ReadProgress) 
   const { getDocument, GlobalWorkerOptions } = await import('pdfjs-dist/legacy/build/pdf.mjs');
   const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url');
   GlobalWorkerOptions.workerSrc = worker.default;
-  const pdf = await getDocument({ data: await file.arrayBuffer() }).promise;
+  const pdf = await getDocument({ data: await readFileAsArrayBuffer(file) }).promise;
   const count = Math.min(pdf.numPages, MAX_OCR_PAGES);
   const pages: PageImage[] = [];
   for (let n = 1; n <= count; n++) {
@@ -68,14 +107,19 @@ export async function imageFilesToPages(files: File[], onProgress?: (p: ReadProg
   const pages: PageImage[] = [];
   for (let i = 0; i < files.length; i++) {
     onProgress?.({ stage: 'render', done: i, total: files.length });
-    const bitmap = await createImageBitmap(files[i], { imageOrientation: 'from-image' });
-    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
-    pages.push(pageImage(canvas));
+    const decoded = await decodeImage(files[i]);
+    try {
+      const scale = Math.min(1, MAX_SIDE / Math.max(decoded.width, decoded.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(decoded.width * scale);
+      canvas.height = Math.round(decoded.height * scale);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('This browser could not prepare the image for reading.');
+      context.drawImage(decoded.source, 0, 0, canvas.width, canvas.height);
+      pages.push(pageImage(canvas));
+    } finally {
+      decoded.dispose();
+    }
   }
   return pages;
 }
